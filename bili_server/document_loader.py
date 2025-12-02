@@ -45,7 +45,7 @@ class DocumentLoader:
         Returns:
             FAISS: The FAISS vector store containing the documents.
         """
-        # 执行文本切分，并使用OpenAI Embedding模型生成向量表示
+        # Perform text splitting and generate vector representations using the OpenAI Embeddings model
         text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=300)
         texts = text_splitter.split_documents(docs)
         embedding_model = OpenAIEmbeddings()

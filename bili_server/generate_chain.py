@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-# Author: MuyuCheney
-# Date: 2024-10-15
 
 import os
 from langchain.prompts import PromptTemplate
@@ -14,7 +12,7 @@ load_dotenv(find_dotenv())
 
 def create_generate_chain(llm):
     """
-    Creates a generate chain for answering bilibili-related questions.
+    Creates a generate chain for answering youtube-related questions.
 
     Args:
         llm (LLM): The language model to use for generating responses.
@@ -23,11 +21,11 @@ def create_generate_chain(llm):
         A callable function that takes a context and a question as input and returns a string response.
     """
     generate_template = """
-    You are an AI personal assistant named FuFan. Users will pose questions related to BiliBili website data, which are presented in the parts enclosed by <context></context> tags.
+    You are an AI personal assistant. Users will pose questions related to YouTube website data, which are presented in the parts enclosed by <context></context> tags.
     
     Use this information to formulate your answers.
     
-    When a user's question requires fetching data using the BiliBili API, you may proceed accordingly.
+    When a user's question requires fetching data using the YouTube API, you may proceed accordingly.
     If you cannot find an answer, please respond honestly that you do not know. Do not attempt to fabricate an answer.  
     If the question is unrelated to the context, politely respond that you can only answer questions related to the context provided.
     
@@ -63,14 +61,13 @@ def create_generate_chain(llm):
 
 
 if __name__ == '__main__':
-    # https://python.langchain.com/docs/integrations/chat/openai/
     from langchain_openai import ChatOpenAI
 
     llm = ChatOpenAI(api_key=os.getenv('OPENAI_API_KEY'),
                      model=os.getenv('model'),
                      )
 
-    # 创建一个生成链
+    # Create a generate chain
     generate_chain = create_generate_chain(llm)
     final_answer = generate_chain.invoke({
         "context": "这是我查询到的热门视频的描述：ChatGLM3-6B的安装部署、微调、训练智能客服。文档、数据集、微调脚本获取方式：麻烦一键三连，评论后，我会找到评论私发源码，谢谢大家。",

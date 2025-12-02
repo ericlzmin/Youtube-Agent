@@ -6,7 +6,7 @@
 import sys
 from pathlib import Path
 
-# 将项目根目录添加到 Python 路径中
+# Add the project root directory to the Python path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
@@ -34,10 +34,10 @@ def create_parser_components(api_key: str, model: str, base_url: str = None):
     dict: 包含所有创建的组件实例的字典。
     """
 
-    # 创建 retriever 实例，用于文档检索
+    # Create retriever instance for document retrieval
     retriever = DocumentLoader()
 
-    # 创建 LLM model 实例，配置为使用指定的模型和温度参数
+    # Create an LLM model instance configured to use the specified model and temperature
     llm_params = {
         "api_key": api_key,
         "model": model,
@@ -48,25 +48,25 @@ def create_parser_components(api_key: str, model: str, base_url: str = None):
     
     llm = ChatOpenAI(**llm_params)
 
-    # 创建生成链，用于基于语言模型的生成任务
+    # Create a generation chain for language model-based generation tasks
     generate_chain = create_generate_chain(llm)
 
-    # 初始化评分器实例，用于创建和管理多种评分工具
+    # Initialize grader instance for creating and managing multiple grading tools
     grader = GraderUtils(llm)
 
-    # 创建评估检索文档与用户问题相关性的评分器
+    # Create a grader to assess the relevance of retrieved documents to the user's query
     retrieval_grader = grader.create_retrieval_grader()
 
-    # 创建评估模型的回答是否出现幻觉的评分器
+    # Create a grader to evaluate whether the model's responses contain hallucinations
     hallucination_grader = grader.create_hallucination_grader()
 
-    # 创建代码评估器，用于评估代码执行结果的正确性
+    # Create a code evaluator to assess the correctness of code execution results
     code_evaluator = grader.create_code_evaluator()
 
-    # 创建问题重写器，用于优化用户问题，使其更适合模型理解和回答
+    # Create a question rewriter to optimize user queries so they are easier for the model to understand and answer
     question_rewriter = grader.create_question_rewriter()
 
-    # 返回包含所有组件的字典，以便在其他部分的代码中使用
+    # Return a dictionary containing all components for use in other parts of the code
     return {
         "llm": llm,
         "retriever": retriever,
@@ -86,27 +86,27 @@ def create_workflow(api_key: str, model: str, base_url: str = None):
     StateGraph: 完全初始化和编译好的工作流对象。
     """
 
-    # 调用函数并直接解构字典以获取所有实例
+    # Call the function and directly destructure the dictionary to get all instances
     (llm, retriever, generate_chain,
      retrieval_grader, hallucination_grader,
      code_evaluator, question_rewriter) = create_parser_components(api_key, model, base_url).values()
 
-    # 初始化图结构
+    # Initialize graph structure
     workflow = StateGraph(GraphState)
 
-    # 创建图节点的实例
+    # Create an instance of graph nodes
     graph_nodes = GraphNodes(llm, retriever, retrieval_grader, hallucination_grader, code_evaluator, question_rewriter)
 
-    # 创建边节点的实例
+    # Create an instance of edge nodes
     edge_graph = EdgeGraph(hallucination_grader, code_evaluator)
 
-    # 定义节点
+    # Define nodes
     workflow.add_node("retrieve", graph_nodes.retrieve)  # retrieve documents
     workflow.add_node("grade_documents", graph_nodes.grade_documents)  # grade documents
     workflow.add_node("generate", graph_nodes.generate)  # generate answers
     workflow.add_node("transform_query", graph_nodes.transform_query)  # transform query
 
-    # 创建图
+    # Create the graph
     workflow.set_entry_point("retrieve")
     workflow.add_edge("retrieve", "grade_documents")
     workflow.add_conditional_edges(
@@ -128,7 +128,7 @@ def create_workflow(api_key: str, model: str, base_url: str = None):
         }
     )
 
-    # 编译图
+    # Compile the graph
     chain = workflow.compile()
     return chain
 
