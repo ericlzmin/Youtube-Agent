@@ -1,0 +1,204 @@
+{
+ "schema": 1,
+ "id": "sample-chatglm",
+ "sample": true,
+ "scene": "recommend",
+ "question": "I'm learning to deploy ChatGLM. Which videos are most positively reviewed, and which should I watch first?",
+ "question_zh": "我在学部署 ChatGLM，哪些视频口碑最好，应该先看哪个？",
+ "recorded_at": null,
+ "model": null,
+ "outcome": "passed",
+ "steps": [
+  {
+   "type": "search",
+   "ms": 1900,
+   "query": "I'm learning to deploy ChatGLM. Which videos are most positively reviewed, and which should I watch first?",
+   "count": 25
+  },
+  {
+   "type": "retrieve",
+   "ms": 900,
+   "count": 10
+  },
+  {
+   "type": "grade",
+   "ms": 2400,
+   "results": [
+    {
+     "keep": true,
+     "videos": [
+      0,
+      1
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      1,
+      2
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      2,
+      3
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      8
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      3,
+      5
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      5,
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      9
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      6,
+      7
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      4,
+      7
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "type": "generate",
+   "ms": 3100,
+   "text": "Start with **Deploy ChatGLM3 Locally: Full Walkthrough** [1]. Among the deployment videos it has the best like-to-view ratio (about 6.2%), and it covers setup end to end.\n\nThen pick by hardware:\n\n- **One consumer GPU?** Watch *Run ChatGLM on One GPU with 4-bit Quantization* [2] next.\n- **Need an API?** *Serving ChatGLM Behind a FastAPI Endpoint* [3] shows how to wrap the model as a service.\n\nThe most-viewed result, *ChatGLM-6B Setup Guide (2023)* [4], covers an older release, so skim it last for background."
+  },
+  {
+   "type": "grounded",
+   "ms": 800,
+   "pass": true
+  },
+  {
+   "type": "useful",
+   "ms": 900,
+   "pass": true,
+   "feedback": "The response recommends a viewing order and justifies it with like-to-view ratios from the retrieved videos."
+  }
+ ],
+ "cited": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "cited_mode": "explicit",
+ "videos": [
+  {
+   "title": "Deploy ChatGLM3 Locally: Full Walkthrough",
+   "channel": "Lab Notes",
+   "views": 182000,
+   "likes": 11200,
+   "comments": 611,
+   "published": "2024-03-12"
+  },
+  {
+   "title": "Run ChatGLM on One GPU with 4-bit Quantization",
+   "channel": "ModelOps Weekly",
+   "views": 96000,
+   "likes": 5100,
+   "comments": 302,
+   "published": "2024-05-02"
+  },
+  {
+   "title": "Serving ChatGLM Behind a FastAPI Endpoint",
+   "channel": "Build With Python",
+   "views": 41000,
+   "likes": 2200,
+   "comments": 140,
+   "published": "2024-07-19"
+  },
+  {
+   "title": "ChatGLM-6B Setup Guide (2023)",
+   "channel": "Weights & Coffee",
+   "views": 310000,
+   "likes": 7800,
+   "comments": 920,
+   "published": "2023-04-08"
+  },
+  {
+   "title": "ChatGLM vs Qwen vs Llama: Which Local Model?",
+   "channel": "Bench Bench",
+   "views": 128000,
+   "likes": 4100,
+   "comments": 870,
+   "published": "2024-09-03"
+  },
+  {
+   "title": "Fine-tune ChatGLM with LoRA in 20 Minutes",
+   "channel": "Lab Notes",
+   "views": 74000,
+   "likes": 3300,
+   "comments": 215,
+   "published": "2024-06-21"
+  },
+  {
+   "title": "Local LLM Setup Mistakes to Avoid",
+   "channel": "Quiet Compute",
+   "views": 59000,
+   "likes": 2600,
+   "comments": 188,
+   "published": "2024-10-14"
+  },
+  {
+   "title": "What Is ChatGLM? Explained Simply",
+   "channel": "AI in Five",
+   "views": 205000,
+   "likes": 3900,
+   "comments": 402,
+   "published": "2023-08-30"
+  },
+  {
+   "title": "Top 10 VS Code Extensions for 2024",
+   "channel": "Dev Daily",
+   "views": 450000,
+   "likes": 12000,
+   "comments": 1300,
+   "published": "2024-01-15"
+  },
+  {
+   "title": "Raspberry Pi Home Lab Tour",
+   "channel": "Tinker Shed",
+   "views": 88000,
+   "likes": 4000,
+   "comments": 350,
+   "published": "2024-02-11"
+  }
+ ],
+ "total_ms": 10000
+}

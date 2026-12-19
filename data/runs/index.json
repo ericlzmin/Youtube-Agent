@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "sample": true,
+ "runs": [
+  {
+   "id": "sample-chatglm",
+   "file": "sample-chatglm.json",
+   "scene": "recommend",
+   "label": {
+    "zh": "部署 ChatGLM 先看哪些视频",
+    "en": "Deploying ChatGLM: what to watch first"
+   }
+  },
+  {
+   "id": "sample-visionpro",
+   "file": "sample-visionpro.json",
+   "scene": "opinion",
+   "label": {
+    "zh": "观众怎么评价 Vision Pro",
+    "en": "How viewers feel about Vision Pro"
+   }
+  },
+  {
+   "id": "sample-niche",
+   "file": "sample-niche.json",
+   "scene": "lowconf",
+   "label": {
+    "zh": "冷门问题：树莓派 5 跑 ChatGLM",
+    "en": "A niche one: ChatGLM on a Pi 5"
+   }
+  }
+ ]
+}

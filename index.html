@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YouTube Agent · 热点与舆情分析</title>
+<meta name="description" content="一个会自查的 YouTube 研究 Agent：实时搜索、向量检索，并用相关性、幻觉、有用性三道校验决定能否交出回答。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="YouTube Agent · 热点与舆情分析">
+<meta property="og:description" content="实时搜索 YouTube、逐步自查的研究 Agent，研究轨迹全程可见。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23c2603e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="name">YouTube Agent</span>
+    <span class="sub" data-i18n="brand.sub">热点与舆情分析</span>
+  </div>
+  <nav class="tools">
+    <button type="button" class="link" id="howBtn" data-i18n="nav.how">工作原理</button>
+    <a class="link code-link" href="https://github.com/ericlzmin/Youtube-Agent" target="_blank" rel="noopener noreferrer" data-i18n="nav.code">源码</a>
+    <div class="seg" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="界面语言">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="chat">
+    <div class="thread">
+      <p class="q-meta" id="qMeta"></p>
+      <div class="you" id="question" lang="en" hidden></div>
+      <p class="q-zh" id="qZh" hidden></p>
+      <article class="bot" id="card" aria-live="polite" aria-busy="false"></article>
+    </div>
+
+    <div class="ask">
+      <p class="ask-label" data-i18n="ask.try">试试这些问题</p>
+      <div class="chips" id="chips"></div>
+      <form class="box" id="askForm" autocomplete="off">
+        <label class="sr-only" for="askInput" data-i18n="ask.label">向 Agent 提问</label>
+        <input id="askInput" type="text" enterkeyhint="send" disabled>
+        <button class="send" id="sendBtn" type="submit" disabled data-i18n-attr="aria-label:ask.send" aria-label="发送">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="foot" id="foot"></p>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 id="panelTitle" data-i18n="trail.title">研究轨迹</h2>
+      <button type="button" class="link small" id="replayBtn" hidden></button>
+      <button type="button" class="link small panel-toggle" id="panelToggle" aria-controls="trail" aria-expanded="true"></button>
+    </div>
+    <p class="meta" id="meta" aria-live="polite"></p>
+    <div class="prog" id="prog" aria-hidden="true"><i></i></div>
+    <ol class="trail" id="trail"></ol>
+  </aside>
+</main>
+
+<dialog class="how" id="how" aria-labelledby="howTitleZh">
+  <div class="how-in">
+    <button type="button" class="how-close" data-close data-i18n-attr="aria-label:how.close" aria-label="关闭">
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+
+    <div data-lang-block="zh" lang="zh-CN">
+      <h2 id="howTitleZh">工作原理</h2>
+      <p class="lead">这是一个基于 LangGraph 的 YouTube 研究 Agent。它不凭记忆作答，而是先实时搜索 YouTube，再用三道 LLM 校验决定能不能交出回答。</p>
+
+      <h3>Agent 流程</h3>
+      <ol class="flow">
+        <li><b>搜索 YouTube</b>：用 YouTube Data API v3 取回 25 个相关视频，附带播放、点赞、评论数和发布时间。</li>
+        <li><b>向量检索</b>：把视频信息切块，用 OpenAI Embeddings + FAISS 召回最相关的 10 段。</li>
+        <li><b>相关性校验</b>：LLM 逐段判断是否和问题相关。<br><span class="loop">一段都不相关 → 改写问题，回到第 1 步</span></li>
+        <li><b>生成回答</b>：只依据保留下来的片段作答，找不到答案就如实说不知道。</li>
+        <li><b>幻觉校验</b>：回答里的每个说法有没有片段支撑。<br><span class="loop">找不到依据 → 回到第 4 步重新生成</span></li>
+        <li><b>有用性校验</b>：回答是否真的答到点上。<br><span class="loop">没答到点 → 改写问题，回到第 1 步</span></li>
+        <li><b>输出</b>：附上置信度。一次通过为高，重试后通过为中，达到重试上限仍未通过为低。</li>
+      </ol>
+
+      <h3>设计取舍</h3>
+      <ul class="plain">
+        <li><b>把过程摊开</b>：右侧轨迹逐步显示 Agent 在做什么、每一步花了多久，答案从哪来一目了然。</li>
+        <li><b>让不确定性可见</b>：三道校验的结果直接变成置信度；证据不足时明确告诉用户，而不是装作很确定。</li>
+        <li><b>先给草稿，再给结论</b>：回答生成后先以草稿出现，校验通过才定稿；没通过时能看到它被推翻、重写。</li>
+        <li><b>引用可追溯</b>：回答里的每个编号都对应一张视频卡片，悬停时两边互相高亮。</li>
+        <li><b>国内可访问</b>：页面不加载 YouTube 缩略图、外部字体或脚本，视频用文字卡片呈现。</li>
+      </ul>
+
+      <h3>技术栈</h3>
+      <dl class="stack">
+        <dt>Agent</dt><dd>LangGraph · LangChain · OpenAI</dd>
+        <dt>服务</dt><dd>FastAPI + LangServe</dd>
+        <dt>数据</dt><dd>YouTube Data API v3 · FAISS</dd>
+        <dt>前端</dt><dd>原生 HTML / CSS / JavaScript，无构建步骤；中英双语，支持深色模式和减少动态效果</dd>
+      </dl>
+
+      <h3 data-sec="about">关于这个演示</h3>
+      <p class="small">后端来自 INFO 7610 的 3 人课程小组项目 Youtube-Agent，在开源项目 BiliAgent 的基础上改造为 YouTube 版。</p>
+      <p class="small">前端由刘自旻设计，并用 Claude Code 以 vibe coding 的方式实现。</p>
+      <p class="small">页面回放的是在本机真实运行后录制的结果；标注「示意数据」的内容是为了展示界面而编写的，不是真实运行结果。</p>
+      <p class="small">源码：<a href="https://github.com/ericlzmin/Youtube-Agent" target="_blank" rel="noopener noreferrer">github.com/ericlzmin/Youtube-Agent</a></p>
+    </div>
+
+    <div data-lang-block="en" lang="en" hidden>
+      <h2 id="howTitleEn">How it works</h2>
+      <p class="lead">A LangGraph research agent for YouTube. Instead of answering from memory, it searches YouTube live, then runs three LLM checks before it hands over an answer.</p>
+
+      <h3>Agent flow</h3>
+      <ol class="flow">
+        <li><b>Search YouTube.</b> YouTube Data API v3 returns 25 relevant videos with views, likes, comments and publish dates.</li>
+        <li><b>Vector retrieval.</b> The video data is chunked, and OpenAI embeddings with FAISS recall the 10 most relevant passages.</li>
+        <li><b>Relevance check.</b> An LLM grades each passage against the question.<br><span class="loop">Nothing relevant → rewrite the question, back to step 1</span></li>
+        <li><b>Generate.</b> The answer uses only the passages that were kept, and says so when it can&rsquo;t find one.</li>
+        <li><b>Grounding check.</b> Is every claim supported by a passage?<br><span class="loop">Unsupported → regenerate, back to step 4</span></li>
+        <li><b>Usefulness check.</b> Does it actually answer the question?<br><span class="loop">Off target → rewrite the question, back to step 1</span></li>
+        <li><b>Answer.</b> With a confidence level: high when everything passes first time, medium after a retry, low when it hits the retry limit.</li>
+      </ol>
+
+      <h3>Design decisions</h3>
+      <ul class="plain">
+        <li><b>Show the work.</b> The trail on the right shows what the agent is doing and how long each step took.</li>
+        <li><b>Make uncertainty visible.</b> The three checks become a confidence level. When evidence is thin, the interface says so instead of sounding sure.</li>
+        <li><b>Draft first, then verdict.</b> A new answer appears as a draft and is only finalized once it passes; when it fails, you see it set aside and rewritten.</li>
+        <li><b>Traceable citations.</b> Every number in the answer maps to a video card, and hovering highlights both.</li>
+        <li><b>Works in mainland China.</b> No YouTube thumbnails, external fonts or scripts; videos appear as text cards.</li>
+      </ul>
+
+      <h3>Stack</h3>
+      <dl class="stack">
+        <dt>Agent</dt><dd>LangGraph · LangChain · OpenAI</dd>
+        <dt>Service</dt><dd>FastAPI + LangServe</dd>
+        <dt>Data</dt><dd>YouTube Data API v3 · FAISS</dd>
+        <dt>Front end</dt><dd>Plain HTML / CSS / JavaScript with no build step; bilingual, with dark mode and reduced-motion support</dd>
+      </dl>
+
+      <h3 data-sec="about">About this demo</h3>
+      <p class="small">The backend is Youtube-Agent, a three-person course project for INFO 7610, adapted for YouTube from the open-source BiliAgent.</p>
+      <p class="small">The front end was designed by Zimin Liu and built with Claude Code through vibe coding.</p>
+      <p class="small">Replays are recorded from real runs on a local machine. Anything marked &ldquo;sample data&rdquo; was written to show the interface and is not a real run.</p>
+      <p class="small">Source: <a href="https://github.com/ericlzmin/Youtube-Agent" target="_blank" rel="noopener noreferrer">github.com/ericlzmin/Youtube-Agent</a></p>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p style="max-width:640px;margin:24px auto;padding:0 16px">这个演示需要启用 JavaScript。This demo needs JavaScript.</p></noscript>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

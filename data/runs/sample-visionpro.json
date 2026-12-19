@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "id": "sample-visionpro",
+ "sample": true,
+ "scene": "opinion",
+ "question": "How do viewers feel about the Apple Vision Pro now? Summarize the main praise and complaints.",
+ "question_zh": "观众现在怎么评价 Apple Vision Pro？总结主要的好评和槽点。",
+ "recorded_at": null,
+ "model": null,
+ "outcome": "passed_after_retry",
+ "steps": [
+  {
+   "type": "search",
+   "ms": 2100,
+   "query": "How do viewers feel about the Apple Vision Pro now? Summarize the main praise and complaints.",
+   "count": 25
+  },
+  {
+   "type": "retrieve",
+   "ms": 1000,
+   "count": 10
+  },
+  {
+   "type": "grade",
+   "ms": 2700,
+   "results": [
+    {
+     "keep": true,
+     "videos": [
+      0,
+      1
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      1,
+      2
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      2,
+      3
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      3,
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      8
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      4,
+      5
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      5,
+      6
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      6,
+      7
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      9
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      7,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "generate",
+   "ms": 3400,
+   "text": "Viewers are split. Praise centers on the display and on watching movies [1][2]; complaints focus on weight, comfort and price [4][5]. Most reviewers now rate it around 4.5 out of 5, and sales have doubled since launch."
+  },
+  {
+   "type": "grounded",
+   "ms": 900,
+   "pass": false
+  },
+  {
+   "type": "generate",
+   "ms": 3600,
+   "text": "Viewer reaction is mixed, and it has softened over time.\n\n**What people praise**\n\n- Display and passthrough quality, especially for movies [1][2].\n- A large \"virtual monitor\" for focused work [3].\n\n**What people complain about**\n\n- Weight and comfort in long sessions. Comfort-fix videos get unusually high engagement [4].\n- Price and a thin app library. Return stories draw heavy comment traffic [5].\n\nComparison videos against Quest 3 [6] are among the most-commented, which suggests many viewers are still deciding whether it is worth the price."
+  },
+  {
+   "type": "grounded",
+   "ms": 800,
+   "pass": true
+  },
+  {
+   "type": "useful",
+   "ms": 900,
+   "pass": true,
+   "feedback": "The response separates praise from complaints and ties each point to specific videos."
+  }
+ ],
+ "cited": [
+  0,
+  6,
+  2,
+  4,
+  1,
+  5
+ ],
+ "cited_mode": "explicit",
+ "videos": [
+  {
+   "title": "Vision Pro, One Year Later: Honest Review",
+   "channel": "Clear Frame",
+   "views": 1240000,
+   "likes": 41000,
+   "comments": 5200,
+   "published": "2025-02-02"
+  },
+  {
+   "title": "I Returned My Vision Pro. Here's Why",
+   "channel": "Daily Desk",
+   "views": 860000,
+   "likes": 30000,
+   "comments": 7400,
+   "published": "2024-03-01"
+  },
+  {
+   "title": "Vision Pro for Work: A Week of Spatial Computing",
+   "channel": "Studio North",
+   "views": 315000,
+   "likes": 12600,
+   "comments": 1900,
+   "published": "2024-11-20"
+  },
+  {
+   "title": "Best Vision Pro Apps So Far",
+   "channel": "App Shelf",
+   "views": 402000,
+   "likes": 13800,
+   "comments": 1100,
+   "published": "2025-01-10"
+  },
+  {
+   "title": "Vision Pro Comfort Fixes That Actually Work",
+   "channel": "Gear Notes",
+   "views": 188000,
+   "likes": 9400,
+   "comments": 960,
+   "published": "2024-08-05"
+  },
+  {
+   "title": "Vision Pro vs Quest 3: Which to Buy?",
+   "channel": "Versus Lab",
+   "views": 970000,
+   "likes": 28000,
+   "comments": 6300,
+   "published": "2024-06-14"
+  },
+  {
+   "title": "Watching Movies on Vision Pro",
+   "channel": "Home Cinema Club",
+   "views": 240000,
+   "likes": 9200,
+   "comments": 840,
+   "published": "2024-04-18"
+  },
+  {
+   "title": "Unboxing the Vision Pro",
+   "channel": "Fresh Box",
+   "views": 2100000,
+   "likes": 52000,
+   "comments": 8800,
+   "published": "2024-02-02"
+  },
+  {
+   "title": "iPhone 16 Camera Test",
+   "channel": "Daily Desk",
+   "views": 1500000,
+   "likes": 47000,
+   "comments": 3900,
+   "published": "2024-09-25"
+  },
+  {
+   "title": "MacBook Air M3 Review",
+   "channel": "Clear Frame",
+   "views": 990000,
+   "likes": 30000,
+   "comments": 2600,
+   "published": "2024-03-15"
+  }
+ ],
+ "total_ms": 15400
+}
