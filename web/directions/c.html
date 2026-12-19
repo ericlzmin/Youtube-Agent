@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 C · 研究画布</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f4ee;--card:#fffdf9;--ink:#1e1d1b;--muted:#6f6b63;--line:#e4ddd0;--clay:#c2603e;--clay-soft:#f3e2d8;--olive:#6b7b52;
+--serif:"Newsreader","Songti SC","STSong",Georgia,serif;--sans:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 48px}
+.brand{font:500 20px/1 var(--serif);display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--clay);display:inline-block}
+.tools{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg b{font-weight:500;padding:4px 12px;border-radius:999px;font-size:13px}
+.seg b.on{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1280px;margin:0 auto;padding:10px 48px 40px}
+.label{font-size:12px;color:var(--muted);margin-bottom:8px}
+.q{font:400 32px/1.2 var(--serif);margin:0 0 26px;max-width:30ch;letter-spacing:-.01em}
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;margin-bottom:34px}
+.pipe::before{content:"";position:absolute;left:7%;right:7%;top:15px;height:2px;background:var(--clay);opacity:.35}
+.node{text-align:center;position:relative}
+.node i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:var(--card);border:2px solid var(--clay);font:600 12px var(--sans);color:var(--clay);font-style:normal}
+.node.ok i{border-color:var(--olive);color:var(--olive)}
+.node b{display:block;font-weight:500;font-size:13.5px}
+.node small{color:var(--muted);font-size:12px}
+.mid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;margin-bottom:30px}
+.a{font:400 19px/1.65 var(--serif);margin:0}
+sup{font:600 11px var(--sans);color:var(--clay);background:var(--clay-soft);border-radius:4px;padding:1px 5px;margin-left:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:500 34px/1 var(--serif);color:var(--clay)}
+.stat span{color:var(--muted);font-size:12.5px}
+.conf{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--olive);background:#eef0e6;border:1px solid #d7dcc9;border-radius:12px;padding:10px 14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card em{font:600 11px var(--sans);color:var(--clay);font-style:normal}
+.card h4{font:500 16.5px/1.3 var(--serif);margin:0}
+.card p{margin:0;color:var(--muted);font-size:12.5px}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--clay);border-radius:4px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px}
+.foot span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13px}
+.sample{color:var(--muted);font-size:12px;margin-top:12px}
+.review{position:fixed;right:18px;bottom:18px;background:#fff;border:1px solid #ccc;border-radius:999px;padding:6px 12px;font:12px system-ui;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.review a{margin:0 6px;color:#333}
+@media(max-width:900px){.wrap{padding:8px 16px 40px}header{padding:16px}.pipe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.pipe::before{display:none}.mid{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.q{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>YouTube Agent</div>
+  <div class="tools"><span>工作原理</span><div class="seg"><b class="on">中</b><b>EN</b></div></div>
+</header>
+<div class="wrap">
+  <div class="label">问题</div>
+  <h1 class="q">I'm learning to deploy ChatGLM. Which videos are most positively reviewed, and which should I watch first?</h1>
+  <div class="pipe">
+    <div class="node"><i>1</i><b>理解意图</b><small>推荐 · 按口碑</small></div>
+    <div class="node"><i>2</i><b>搜索 YouTube</b><small>25 videos</small></div>
+    <div class="node"><i>3</i><b>检索片段</b><small>Top-10</small></div>
+    <div class="node"><i>4</i><b>相关性校验</b><small>7 kept</small></div>
+    <div class="node"><i>5</i><b>生成回答</b><small>4 cited</small></div>
+    <div class="node ok"><i>✓</i><b>幻觉校验</b><small>grounded</small></div>
+    <div class="node ok"><i>✓</i><b>有用性校验</b><small>useful</small></div>
+  </div>
+  <div class="mid">
+    <div>
+      <div class="label">回答</div>
+      <p class="a">Start with the full local deployment walkthrough<sup>1</sup> — it has the strongest like-to-view ratio in the results and covers setup end to end. Then watch the 4-bit quantization guide<sup>2</sup> if you only have one consumer GPU, and the FastAPI serving tutorial<sup>3</sup> once you want an API. The most-viewed result<sup>4</sup> targets an older release, so skim it last.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>25</b><span>检索到的视频</span></div>
+      <div class="stat"><b>7</b><span>通过相关性校验</span></div>
+      <div class="stat"><b>4</b><span>回答引用</span></div>
+      <div class="conf">● 置信度高 · 3 道校验全部通过</div>
+    </div>
+  </div>
+  <div class="label">引用的视频</div>
+  <div class="cards">
+    <div class="card"><em>1</em><h4>Deploy ChatGLM3 Locally: Full Walkthrough</h4><p>Lab Notes · 182K views · 9.4K likes</p><div class="bar"><i style="width:92%"></i></div></div>
+    <div class="card"><em>2</em><h4>Run ChatGLM on One GPU with 4-bit Quantization</h4><p>ModelOps Weekly · 96K views · 5.1K likes</p><div class="bar"><i style="width:94%"></i></div></div>
+    <div class="card"><em>3</em><h4>Serving ChatGLM Behind a FastAPI Endpoint</h4><p>Build With Python · 41K views · 2.2K likes</p><div class="bar"><i style="width:90%"></i></div></div>
+    <div class="card"><em>4</em><h4>ChatGLM-6B Setup Guide (2023)</h4><p>Weights &amp; Coffee · 310K views · 7.8K likes</p><div class="bar"><i style="width:44%"></i></div></div>
+  </div>
+  <div class="foot"><span>本月播放最高的 AI Agent 视频</span><span>最火的 LangGraph 教程</span><span>观众怎么评价 Vision Pro</span><span>给 Swarm 视频起个标题</span></div>
+  <div class="sample">示意数据 · 非真实运行结果</div>
+</div>
+<div class="review">方向 <a href="a.html">A</a><a href="b.html">B</a><a href="c.html"><b>C</b></a></div>
+</body>
+</html>

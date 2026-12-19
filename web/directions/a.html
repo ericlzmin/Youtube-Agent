@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 A · 编辑式笔记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f3ec;--card:#fbfaf7;--ink:#1e1d1b;--muted:#6f6b63;--line:#e3dccf;--clay:#c2603e;--clay-soft:#f2e0d6;--olive:#6b7b52;
+--serif:"Newsreader","Songti SC","STSong",Georgia,serif;--sans:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid var(--line)}
+.brand{font:500 21px/1 var(--serif);display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--clay);display:inline-block}
+.tools{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg b{font-weight:500;padding:4px 12px;border-radius:999px;font-size:13px}
+.seg b.on{background:var(--ink);color:var(--paper)}
+main{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:56px;max-width:1280px;margin:0 auto;padding:44px 48px 28px}
+.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:10px}
+/* trail */
+.trail ol{list-style:none;margin:0;padding:0;position:relative}
+.trail ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.trail li{position:relative;padding-left:24px;margin-bottom:18px}
+.trail li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px var(--paper)}
+.trail li.ok::before{background:var(--olive)}
+.trail b{display:block;font-weight:500;font-size:14px}
+.trail span{color:var(--muted);font-size:12.5px}
+/* article */
+.q{font:400 38px/1.18 var(--serif);margin:0 0 30px;letter-spacing:-.01em}
+.a{font:400 19px/1.65 var(--serif);margin:0 0 22px;max-width:62ch}
+sup{font:600 11px var(--sans);color:var(--clay);background:var(--clay-soft);border-radius:4px;padding:1px 5px;margin-left:2px}
+.conf{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--olive);border:1px solid #d7dcc9;background:#eef0e6;border-radius:999px;padding:5px 12px}
+/* notes */
+.note{border-top:1px solid var(--line);padding:14px 0}
+.note:first-of-type{border-top:0;padding-top:0}
+.note em{font:600 11px var(--sans);color:var(--clay);font-style:normal;margin-right:6px}
+.note h4{display:inline;font:500 16px/1.35 var(--serif);margin:0}
+.note p{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--clay)}
+footer{max-width:1280px;margin:0 auto;padding:0 48px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13.5px}
+.sample{color:var(--muted);font-size:12px;margin-top:14px}
+.review{position:fixed;right:18px;bottom:18px;background:#fff;border:1px solid #ccc;border-radius:999px;padding:6px 12px;font:12px system-ui;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.review a{margin:0 6px;color:#333}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 20px}header{padding:18px 20px}footer{padding:0 20px 40px}.q{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>YouTube Agent</div>
+  <div class="tools"><span>工作原理</span><div class="seg"><b class="on">中</b><b>EN</b></div></div>
+</header>
+<main>
+  <aside class="trail">
+    <div class="label">研究轨迹</div>
+    <ol>
+      <li><b>理解意图</b><span>推荐类问题，需要按口碑排序</span></li>
+      <li><b>搜索 YouTube</b><span>25 videos fetched</span></li>
+      <li><b>检索片段</b><span>Top-10 passages · FAISS</span></li>
+      <li><b>相关性校验</b><span>7 of 10 kept</span></li>
+      <li><b>生成回答</b><span>grounded in 4 videos</span></li>
+      <li class="ok"><b>幻觉校验</b><span>all claims supported</span></li>
+      <li class="ok"><b>有用性校验</b><span>answers the question</span></li>
+    </ol>
+  </aside>
+  <article>
+    <div class="label">问题</div>
+    <h1 class="q">I'm learning to deploy ChatGLM. Which videos are most positively reviewed, and which should I watch first?</h1>
+    <div class="label">回答</div>
+    <p class="a">Start with the full local deployment walkthrough<sup>1</sup> — it has the strongest like-to-view ratio in the results and covers setup end to end. Then watch the 4-bit quantization guide<sup>2</sup> if you only have one consumer GPU, and the FastAPI serving tutorial<sup>3</sup> once you want an API. The most-viewed result<sup>4</sup> targets an older release, so skim it last.</p>
+    <span class="conf">● 置信度高 · 3 道校验全部通过</span>
+  </article>
+  <aside>
+    <div class="label">引用的视频</div>
+    <div class="note"><em>1</em><h4>Deploy ChatGLM3 Locally: Full Walkthrough</h4><p>Lab Notes · 182K views · 9.4K likes</p><div class="bar"><i style="width:92%"></i></div></div>
+    <div class="note"><em>2</em><h4>Run ChatGLM on One GPU with 4-bit Quantization</h4><p>ModelOps Weekly · 96K views · 5.1K likes</p><div class="bar"><i style="width:94%"></i></div></div>
+    <div class="note"><em>3</em><h4>Serving ChatGLM Behind a FastAPI Endpoint</h4><p>Build With Python · 41K views · 2.2K likes</p><div class="bar"><i style="width:90%"></i></div></div>
+    <div class="note"><em>4</em><h4>ChatGLM-6B Setup Guide (2023)</h4><p>Weights &amp; Coffee · 310K views · 7.8K likes</p><div class="bar"><i style="width:44%"></i></div></div>
+  </aside>
+</main>
+<footer>
+  <div class="label">试试这些问题</div>
+  <div class="chips"><span>本月播放最高的 AI Agent 视频</span><span>最火的 LangGraph 教程</span><span>观众怎么评价 Vision Pro</span><span>持续更新 Python 教程的频道</span><span>给 Swarm 视频起个标题</span></div>
+  <div class="sample">示意数据 · 非真实运行结果</div>
+</footer>
+<div class="review">方向 <a href="a.html"><b>A</b></a><a href="b.html">B</a><a href="c.html">C</a></div>
+</body>
+</html>

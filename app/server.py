@@ -11,6 +11,7 @@ project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from langserve import add_routes
 from pydantic import BaseModel
@@ -40,6 +41,14 @@ app = FastAPI(
     title="YouTubeAgent Server",
     version="1.0",
     description="An API designed specifically for real-time retrieval of live data from YouTube."
+)
+
+# Let the static web demo in web/, served from a local port, call this API in live mode.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
 )
 
 

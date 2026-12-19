@@ -1,0 +1,362 @@
+{
+ "schema": 1,
+ "id": "sample-niche",
+ "sample": true,
+ "scene": "lowconf",
+ "question": "Which videos benchmark ChatGLM on a Raspberry Pi 5?",
+ "question_zh": "有哪些视频测过 ChatGLM 在树莓派 5 上的性能？",
+ "recorded_at": null,
+ "model": null,
+ "outcome": "retry_limit",
+ "steps": [
+  {
+   "type": "search",
+   "ms": 1800,
+   "query": "Which videos benchmark ChatGLM on a Raspberry Pi 5?",
+   "count": 25
+  },
+  {
+   "type": "retrieve",
+   "ms": 900,
+   "count": 10
+  },
+  {
+   "type": "grade",
+   "ms": 2300,
+   "results": [
+    {
+     "keep": false,
+     "videos": [
+      3
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      3,
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5,
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      3
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rewrite",
+   "ms": 1100,
+   "from": "Which videos benchmark ChatGLM on a Raspberry Pi 5?",
+   "to": "Raspberry Pi 5 local LLM benchmark ChatGLM inference speed"
+  },
+  {
+   "type": "search",
+   "ms": 1900,
+   "query": "Raspberry Pi 5 local LLM benchmark ChatGLM inference speed",
+   "count": 25
+  },
+  {
+   "type": "retrieve",
+   "ms": 900,
+   "count": 10
+  },
+  {
+   "type": "grade",
+   "ms": 2400,
+   "results": [
+    {
+     "keep": true,
+     "videos": [
+      0
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      1
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      3
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      3,
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5,
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "generate",
+   "ms": 2600,
+   "text": "Several videos benchmark local language models on the Raspberry Pi 5, including *Raspberry Pi 5 Local LLM Benchmarks* [1] and *Running Small Language Models on a Pi 5*. Small models such as Phi and Gemma reach a few tokens per second, which suggests ChatGLM would also run slowly."
+  },
+  {
+   "type": "grounded",
+   "ms": 800,
+   "pass": true
+  },
+  {
+   "type": "useful",
+   "ms": 900,
+   "pass": false,
+   "feedback": "The answer discusses general local-LLM benchmarks on the Pi 5, but none of the videos test ChatGLM specifically."
+  },
+  {
+   "type": "rewrite",
+   "ms": 1000,
+   "from": "Raspberry Pi 5 local LLM benchmark ChatGLM inference speed",
+   "to": "ChatGLM inference performance test on ARM single-board computers like the Raspberry Pi"
+  },
+  {
+   "type": "search",
+   "ms": 1800,
+   "query": "ChatGLM inference performance test on ARM single-board computers like the Raspberry Pi",
+   "count": 25
+  },
+  {
+   "type": "retrieve",
+   "ms": 900,
+   "count": 10
+  },
+  {
+   "type": "grade",
+   "ms": 2300,
+   "results": [
+    {
+     "keep": true,
+     "videos": [
+      2
+     ]
+    },
+    {
+     "keep": true,
+     "videos": [
+      0
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      3
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      3,
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      5,
+      6
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      4
+     ]
+    },
+    {
+     "keep": false,
+     "videos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "generate",
+   "ms": 2500,
+   "text": "I couldn't find a video that benchmarks ChatGLM on a Raspberry Pi 5 specifically.\n\nThe closest matches:\n\n- *Raspberry Pi 5 Local LLM Benchmarks* [1] measures tokens per second for Llama, Phi and Gemma, but not ChatGLM.\n- *ChatGLM3 on ARM: Does It Work?* [2] runs ChatGLM3 on an ARM board, but not a Pi 5, and reports no speed numbers.\n\nFor ChatGLM numbers on a Pi 5, you would likely need to run the benchmark yourself, using the setup from [1]."
+  },
+  {
+   "type": "grounded",
+   "ms": 700,
+   "pass": true
+  },
+  {
+   "type": "useful",
+   "ms": 900,
+   "pass": false,
+   "feedback": "Still no video benchmarks ChatGLM on a Raspberry Pi 5. The answer says so honestly but cannot answer the question directly."
+  },
+  {
+   "type": "stop",
+   "reason": "retry_limit"
+  }
+ ],
+ "cited": [
+  0,
+  2
+ ],
+ "cited_mode": "explicit",
+ "videos": [
+  {
+   "title": "Raspberry Pi 5 Local LLM Benchmarks: Llama, Phi, Gemma",
+   "channel": "Tinker Shed",
+   "views": 312000,
+   "likes": 14100,
+   "comments": 1650,
+   "published": "2024-11-02"
+  },
+  {
+   "title": "Running Small Language Models on a Pi 5",
+   "channel": "Edge Bench",
+   "views": 86000,
+   "likes": 3900,
+   "comments": 410,
+   "published": "2025-01-19"
+  },
+  {
+   "title": "ChatGLM3 on ARM: Does It Work?",
+   "channel": "Board Notes",
+   "views": 9100,
+   "likes": 310,
+   "comments": 64,
+   "published": "2024-06-30"
+  },
+  {
+   "title": "Raspberry Pi 5 Review: Is It Worth It?",
+   "channel": "Clear Frame",
+   "views": 1320000,
+   "likes": 39000,
+   "comments": 4100,
+   "published": "2023-10-05"
+  },
+  {
+   "title": "Build a Pi 5 Media Center",
+   "channel": "Tinker Shed",
+   "views": 210000,
+   "likes": 8800,
+   "comments": 590,
+   "published": "2024-04-22"
+  },
+  {
+   "title": "Pi 5 Cooling Test: Active vs Passive",
+   "channel": "Edge Bench",
+   "views": 140000,
+   "likes": 5200,
+   "comments": 720,
+   "published": "2024-02-14"
+  },
+  {
+   "title": "Top Pi 5 Projects for 2025",
+   "channel": "Maker Daily",
+   "views": 640000,
+   "likes": 21000,
+   "comments": 1300,
+   "published": "2025-01-05"
+  }
+ ],
+ "total_ms": 25700
+}
